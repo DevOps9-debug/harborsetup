@@ -1,0 +1,48 @@
+Working Harbor-via-Compose Installation (no source build)
+🧩 Step 1 — Install prerequisites
+You already have Docker + Compose.
+Just make sure the service is running:
+sudo systemctl enable docker
+sudo systemctl start docker
+ 
+🧩 Step 2 — Download the official Harbor installer package
+Pick a stable version (example 2.10.2):
+wget https://github.com/goharbor/harbor/releases/download/v2.10.2/harbor-online-installer-v2.10.2.tgz
+tar -zxvf harbor-online-installer-v2.10.2.tgz
+cd harbor
+This folder already contains:
+harbor.yml
+install.sh
+prepare
+docker-compose.yml
+ 
+🧩 Step 3 — Edit configuration
+nano harbor.yml
+#working yml file i already shared here in this repo
+
+Create the data directory:
+sudo mkdir -p /data
+sudo chmod 777 /data
+ 
+🧩 Step 4 — Run the installer (Compose deploy)
+sudo ./install.sh --with-trivy
+That script:
+•	Generates the correct docker-compose.yml
+•	Pulls all Harbor images
+•	Starts the full stack with Docker Compose
+When it finishes you’ll see:
+✔ ----Harbor has been installed and started successfully.----
+ 
+🧩 Step 5 — Verify
+docker compose ps
+You should see:
+harbor-core
+harbor-db
+harbor-jobservice
+harbor-portal
+harbor-registry
+harbor-nginx
+
+Access in browser:
+http://ip
+
