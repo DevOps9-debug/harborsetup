@@ -1,0 +1,68 @@
+http:
+  port: 80
+
+# if HTTPS is handled by Zoraxy, so leave this commented out if by letsencrypt then uncomment it.
+# https:
+#   port: 443
+#   certificate: /etc/letsencrypt/live/harbor.yourdomain.com/fullchain.pem
+#   private_key: /etc/letsencrypt/live/harbor.yourdomain.com/privkey.pem
+
+# Force Harbor to use HTTPS as its external identity
+external_url: https://domain or ip
+
+
+harbor_admin_password: Harboradmin
+
+data_volume: /data
+
+database:
+  password: dbpass
+
+jobservice:
+  # Maximum number of job workers in job service
+  max_job_workers: 10
+  max_job_duration_hours: 24
+  job_loggers:
+    - STD_OUTPUT
+    - FILE
+  logger_sweeper_duration: 1 #days
+
+notification:
+  # Maximum retry count for webhook job
+  webhook_job_max_retry: 3
+  # HTTP client timeout for webhook job
+  webhook_job_http_client_timeout: 3 #seconds
+
+log:
+  level: info
+  local:
+    rotate_count: 50
+    rotate_size: 200M
+    location: /var/log/harbor
+
+#  ADD THIS NEW BLOCK BELOW
+proxy:
+  http_proxy:
+  https_proxy:
+  no_proxy: 127.0.0.1,localhost,core,registry
+  components:
+    - core
+    - jobservice
+    - portal
+    - trivy
+    - registry
+
+#  AND THIS TINY ONE — tells Harbor to trust proxy headers
+internal_tls:
+  enabled: false
+
+expose:
+  tls:
+    enabled: false
+  proxy:
+    http_proxy: ""
+    https_proxy: ""
+    components:
+      - core
+      - jobservice
+      - portal
